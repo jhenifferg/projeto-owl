@@ -9,7 +9,7 @@ import numpy as np
 PROJETO = Path(__file__).resolve().parent
 CASO = "case_radboud_0466"
 EXECUCAO = "piloto_v1_1000"
-TESTE = "teste_007"
+TESTE = "teste_008"
 
 lote = PROJETO / "resultados_piloto" / CASO / EXECUCAO
 experiencia = PROJETO / "resultados" / "ablacao" / CASO / TESTE
@@ -17,8 +17,8 @@ caminho_modelo = (
     PROJETO
     / "resultados"
     / "modelos_validacao"
-    / "piloto_v1_1000_6s_94zbe"
-    / "particao_5.npz"
+    / "piloto_v1_1000_yxkrc5ky"
+    / "particao_4.npz"
 )
 
 
