@@ -1,0 +1,534 @@
+{
+  "resumo": {
+    "execucao": "piloto_v1_1000",
+    "pacientes": 165,
+    "eventos": 30,
+    "l1_ratio": 0.5,
+    "particoes": 5,
+    "repeticoes": 10,
+    "semente": 42,
+    "c_index_particoes_media": 0.6050254601231209,
+    "c_index_particoes_desvio": 0.12187502057796641,
+    "particoes_sem_pares_comparaveis": 0,
+    "c_index_agrupado_media": 0.6031511767052253,
+    "c_index_agrupado_desvio": 0.05719334501447515,
+    "modelo_final_alpha": 0.11721022975334805,
+    "modelo_final_metodo_alpha": "validação interna com grelha fixa",
+    "modelo_final_coeficientes_nao_nulos": 19,
+    "modelo_final_c_index_treino": 0.8260869565217391
+  },
+  "particoes": [
+    {
+      "repeticao": 0,
+      "particao": 0,
+      "c_index": 0.5,
+      "alpha": 10.0,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 0,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 0,
+      "particao": 1,
+      "c_index": 0.4563106796116505,
+      "alpha": 0.03290344562312668,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 66,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 0,
+      "particao": 2,
+      "c_index": 0.4057971014492754,
+      "alpha": 0.16102620275609392,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 11,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 0,
+      "particao": 3,
+      "c_index": 0.5930232558139535,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 58,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 0,
+      "particao": 4,
+      "c_index": 0.512396694214876,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 31,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 1,
+      "particao": 0,
+      "c_index": 0.6129032258064516,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 34,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 1,
+      "particao": 1,
+      "c_index": 0.7363636363636363,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 25,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 1,
+      "particao": 2,
+      "c_index": 0.6506024096385542,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 18,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 1,
+      "particao": 3,
+      "c_index": 0.7368421052631579,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 31,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 1,
+      "particao": 4,
+      "c_index": 0.7311827956989247,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 24,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 2,
+      "particao": 0,
+      "c_index": 0.5394736842105263,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 49,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 2,
+      "particao": 1,
+      "c_index": 0.6494845360824743,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 24,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 2,
+      "particao": 2,
+      "c_index": 0.7768595041322314,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 15,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 2,
+      "particao": 3,
+      "c_index": 0.5306122448979592,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 41,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 2,
+      "particao": 4,
+      "c_index": 0.46875,
+      "alpha": 0.16102620275609392,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 13,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 3,
+      "particao": 0,
+      "c_index": 0.5121951219512195,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 65,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 3,
+      "particao": 1,
+      "c_index": 0.7108433734939759,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 42,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 3,
+      "particao": 2,
+      "c_index": 0.5275590551181102,
+      "alpha": 0.16102620275609392,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 16,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 3,
+      "particao": 3,
+      "c_index": 0.2571428571428571,
+      "alpha": 0.2212216291070449,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 2,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 3,
+      "particao": 4,
+      "c_index": 0.5128205128205128,
+      "alpha": 0.2212216291070449,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 1,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 4,
+      "particao": 0,
+      "c_index": 0.7226890756302521,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 14,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 4,
+      "particao": 1,
+      "c_index": 0.47368421052631576,
+      "alpha": 0.2212216291070449,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 6,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 4,
+      "particao": 2,
+      "c_index": 0.5655737704918032,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 50,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 4,
+      "particao": 3,
+      "c_index": 0.8354430379746836,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 36,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 4,
+      "particao": 4,
+      "c_index": 0.5686274509803921,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 37,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 5,
+      "particao": 0,
+      "c_index": 0.7022900763358778,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 34,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 5,
+      "particao": 1,
+      "c_index": 0.7244897959183674,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 20,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 5,
+      "particao": 2,
+      "c_index": 0.7142857142857143,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 30,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 5,
+      "particao": 3,
+      "c_index": 0.6704545454545454,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 23,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 5,
+      "particao": 4,
+      "c_index": 0.6732673267326733,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 19,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 6,
+      "particao": 0,
+      "c_index": 0.5196078431372549,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 44,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 6,
+      "particao": 1,
+      "c_index": 0.4122137404580153,
+      "alpha": 0.16102620275609392,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 12,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 6,
+      "particao": 2,
+      "c_index": 0.7741935483870968,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 45,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 6,
+      "particao": 3,
+      "c_index": 0.41975308641975306,
+      "alpha": 0.2212216291070449,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 4,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 6,
+      "particao": 4,
+      "c_index": 0.6881720430107527,
+      "alpha": 0.16102620275609392,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 7,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 7,
+      "particao": 0,
+      "c_index": 0.651685393258427,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 39,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 7,
+      "particao": 1,
+      "c_index": 0.6842105263157895,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 21,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 7,
+      "particao": 2,
+      "c_index": 0.5153846153846153,
+      "alpha": 0.2212216291070449,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 5,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 7,
+      "particao": 3,
+      "c_index": 0.5862068965517241,
+      "alpha": 0.03290344562312668,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 68,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 7,
+      "particao": 4,
+      "c_index": 0.7252747252747253,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 37,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 8,
+      "particao": 0,
+      "c_index": 0.6893203883495146,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 20,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 8,
+      "particao": 1,
+      "c_index": 0.42592592592592593,
+      "alpha": 0.16102620275609392,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 12,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 8,
+      "particao": 2,
+      "c_index": 0.5754716981132075,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 43,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 8,
+      "particao": 3,
+      "c_index": 0.7043478260869566,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 21,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 8,
+      "particao": 4,
+      "c_index": 0.8070175438596491,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 64,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 9,
+      "particao": 0,
+      "c_index": 0.5517241379310345,
+      "alpha": 0.16102620275609392,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 7,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 9,
+      "particao": 1,
+      "c_index": 0.5981308411214953,
+      "alpha": 0.11721022975334805,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 26,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 9,
+      "particao": 2,
+      "c_index": 0.6213592233009708,
+      "alpha": 0.08531678524172806,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 29,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 9,
+      "particao": 3,
+      "c_index": 0.7191011235955056,
+      "alpha": 0.06210169418915616,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 36,
+      "n_teste": 33,
+      "eventos_teste": 6
+    },
+    {
+      "repeticao": 9,
+      "particao": 4,
+      "c_index": 0.5102040816326531,
+      "alpha": 0.04520353656360245,
+      "metodo_alpha": "validação interna com grelha fixa",
+      "coeficientes_nao_nulos": 50,
+      "n_teste": 33,
+      "eventos_teste": 6
+    }
+  ],
+  "c_index_agrupado_por_repeticao": [
+    0.5073793378540088,
+    0.6804946150777822,
+    0.5604307937774232,
+    0.5289190267251695,
+    0.631431990426805,
+    0.6569605105704028,
+    0.5568408456322298,
+    0.642600717989629,
+    0.6557638611886717,
+    0.6106900678101316
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "caso": "case_radboud_0466",
+  "execucao_recortes": "piloto_v1_1000",
+  "recortes_validos": 992,
+  "recortes_por_grupo": 50,
+  "grupos": 992,
+  "modo_referencias": "todas_posicoes",
+  "semente": null,
+  "sorteios_anteriores_a_selecao": 0,
+  "largura_original": 90112,
+  "altura_original": 91136,
+  "score_original": -0.10082959443331717,
+  "contexto": "paciente fora do treino deste modelo",
+  "sha256_fontes": {
+    "modelo": "5c2e8ceaa44f6886a211a3343e80f22d44e1dd6a91700ca545835457b899331a",
+    "caracteristicas": "9618dbdfa57ad10af54e4b14d096c3d760d62ec44e4b1e87c024ef8cca6f518e",
+    "qualidade": "ce04abc7fd0df40f046a6841841ac18180786158754256d4546c3794a8b235d1",
+    "coordenadas": "4ca675cc9faedd19a38b06dda54af2d1ed3489dad18abcea97395a768a1a185c",
+    "previa": "530c15b0b791b844d56b69e836dffad0eb0d76da9509923a1df16e181bdfeca7"
+  }
+}
