@@ -9,3 +9,6 @@ resultados/
 
 # Os mapas em visualizacoes/ são versionados; resultados/ continua local.
 config_local.json
+
+# Material arquivado, não versionado.
+arquivo/
