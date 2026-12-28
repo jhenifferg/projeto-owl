@@ -57,5 +57,5 @@ Todas as lâminas foram processadas com os mesmos parâmetros, para que os pacie
 
 ## Estado (dezembro de 2026)
 
-- 207 lâminas processadas, com 33 recorrências observadas. A proposta previa pelo menos metade das 508.
-- O teste da divisão final tem só 7 recorrências, por isso o C-index ainda varia muito. Os números atuais **não** são resultados finais e os parâmetros não foram afinados.
+- 255 lâminas processadas (conjunto final), com 65 recorrências observadas. A proposta previa pelo menos metade das 508.
+- O teste da divisão final tem só 13 recorrências, por isso o C-index ainda varia muito. Os números atuais **não** são resultados finais e os parâmetros não foram afinados.
