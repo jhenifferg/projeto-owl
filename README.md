@@ -52,7 +52,7 @@ Todas as lâminas foram processadas com os mesmos parâmetros, para que os pacie
 
 - `resultados_piloto/<caso>/piloto_v1_1000/`: características, coordenadas e controlo de qualidade de cada lâmina.
 - `dados/training_labels.csv`: tempo de seguimento e evento de cada paciente.
-- `resultados/`: o que os scripts 2 a 5 gravam. Fica fora do GitHub e volta a ser criado ao correr os scripts.
+- `resultados/`: as tabelas e figuras que os scripts 2 a 5 gravam (a tabela `pacientes.csv` fica fora do GitHub e volta a ser criada pelo script 2).
 - `visualizacoes/<caso>/piloto_v1_1000/`: figuras de verificação de cada lâmina (32 lâminas antigas só têm `distribuicao_recortes.png`).
 
 ## Estado (dezembro de 2026)

@@ -74,10 +74,15 @@ idx_treino, idx_valid = train_test_split(idx_treino, test_size=0.2, stratify=eve
 print("Treino:", len(idx_treino), "| validação:", len(idx_valid), "| teste:", len(idx_teste))
 
 # Padronização (HW1) com a média e o desvio dos recortes do TREINO
-todos_treino = np.concatenate([recortes[i] for i in idx_treino])
+recortes_treino = []
+for i in idx_treino:
+    recortes_treino.append(recortes[i])
+todos_treino = np.concatenate(recortes_treino)     # todos os recortes do treino numa só tabela
 media = todos_treino.mean(axis=0)
 desvio = todos_treino.std(axis=0)
-Z = [torch.tensor((r - media) / desvio, dtype=torch.float32) for r in recortes]
+Z = []
+for r in recortes:
+    Z.append(torch.tensor((r - media) / desvio, dtype=torch.float32))
 
 
 # -----------------------------------------------------------------------------
@@ -128,8 +133,12 @@ def c_index(tempo, evento, risco):
     return concordantes / comparaveis
 
 def riscos_de(idx):
+    """Risco de cada paciente da lista idx, sem treinar."""
+    riscos = []
     with torch.no_grad():
-        return np.array([prever(Z[i])[0].item() for i in idx])
+        for i in idx:
+            riscos.append(prever(Z[i])[0].item())
+    return np.array(riscos)
 
 
 # -----------------------------------------------------------------------------
@@ -142,7 +151,10 @@ otimizador = torch.optim.Adam(parametros, lr=taxa, weight_decay=weight_decay)
 hist_custo, hist_treino, hist_valid = [], [], []
 melhor_c, melhor_epoca, melhores_pesos = -1, 0, None
 for epoca in range(n_epocas):
-    riscos = torch.stack([prever(Z[i])[0] for i in idx_treino])
+    riscos = []
+    for i in idx_treino:
+        riscos.append(prever(Z[i])[0])
+    riscos = torch.stack(riscos)              # junta os riscos num só vetor
     custo = custo_cox(riscos, tempo[idx_treino], evento[idx_treino])
 
     otimizador.zero_grad()
@@ -157,15 +169,18 @@ for epoca in range(n_epocas):
 
     if c_valid > melhor_c:
         melhor_c, melhor_epoca = c_valid, epoca
-        melhores_pesos = [p.detach().clone() for p in parametros]
+        melhores_pesos = []
+        for p in parametros:
+            melhores_pesos.append(p.detach().clone())   # cópia dos pesos desta época
     if epoca % 20 == 0:
         print(f"época {epoca:3d}  custo = {custo.item():.3f}  C-index treino = {c_treino:.3f}  validação = {c_valid:.3f}")
 
 # voltar aos pesos da melhor época na validação
 with torch.no_grad():
-    for p, melhor in zip(parametros, melhores_pesos):
-        p.copy_(melhor)
-print("Melhor época na validação:", melhor_epoca, "| C-index validação:", round(melhor_c, 3))
+    for k in range(len(parametros)):
+        parametros[k].copy_(melhores_pesos[k])
+print("Melhor época na validação:", melhor_epoca, "| C-index validação:", round(melhor_c, 3),
+      "| C-index treino:", round(hist_treino[melhor_epoca], 3))
 
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
 ax[0].plot(hist_custo)
@@ -184,7 +199,7 @@ plt.close()
 
 # -----------------------------------------------------------------------------
 # Passo 6: avaliar no teste (uma única vez)
-# Com só ~6 recorrências no teste, o valor muda muito com o sorteio:
+# Com poucas recorrências no teste, o valor muda muito com o sorteio:
 # ainda NÃO é uma conclusão sobre qual modelo é melhor.
 # -----------------------------------------------------------------------------
 risco_teste = riscos_de(idx_teste)
@@ -203,7 +218,8 @@ print("C-index da atenção no teste:", round(c_index(tempo[idx_teste], evento[i
 tamanho_grupo, n_regioes, n_aleatorias = 50, 5, 100
 
 linhas = []
-for k, i in enumerate(idx_teste):
+for k in range(len(idx_teste)):
+    i = idx_teste[k]
     with torch.no_grad():
         score_original, a = prever(Z[i])
     score_original, a = score_original.item(), a.numpy()
@@ -211,8 +227,10 @@ for k, i in enumerate(idx_teste):
     n = len(coords)
 
     # regiões: os 50 recortes mais próximos de cada recorte
-    diferencas = coords[:, None, :] - coords[None, :, :]
-    vizinhos = np.argsort(np.sqrt((diferencas ** 2).sum(axis=2)), axis=1)[:, :tamanho_grupo]
+    vizinhos = np.zeros((n, tamanho_grupo), dtype=int)
+    for c in range(n):
+        distancias = np.sqrt(((coords - coords[c]) ** 2).sum(axis=1))   # distância de cada recorte ao recorte c
+        vizinhos[c] = np.argsort(distancias)[:tamanho_grupo]           # os 50 mais próximos
     atencao_regiao = a[vizinhos].sum(axis=1)       # atenção total de cada região
 
     mudancas = []

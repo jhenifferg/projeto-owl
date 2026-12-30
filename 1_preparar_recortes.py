@@ -184,7 +184,10 @@ if not ja_tem_phikon:
 # das coordenadas e da tabela de qualidade.
 # -----------------------------------------------------------------------------
 os.makedirs(pasta_saida, exist_ok=True)
-nomes = np.array([f"recorte_{i:03d}.png" for i in range(1, n_recortes + 1)])
+nomes = []
+for i in range(1, n_recortes + 1):
+    nomes.append(f"recorte_{i:03d}.png")      # recorte_001.png, recorte_002.png, ...
+nomes = np.array(nomes)
 
 if not ja_tem_phikon:
     np.savez_compressed(f"{pasta_saida}/caracteristicas.npz",
@@ -215,13 +218,17 @@ print("Guardado em", pasta_saida)
 os.makedirs(pasta_figuras, exist_ok=True)
 
 # 7a. mapa: usamos o nível mais detalhado da lâmina com largura até 2500 px
-nivel = next(n for n, (w, h) in enumerate(lamina.level_dimensions) if w <= 2500)
+nivel = 0
+while lamina.level_dimensions[nivel][0] > 2500:    # descer de nível até a largura ser <= 2500
+    nivel = nivel + 1
 reducao = lamina.level_downsamples[nivel]
 fundo = lamina.read_region((0, 0), nivel, lamina.level_dimensions[nivel]).convert("RGB")
 desenho = ImageDraw.Draw(fundo)
 lado = max(largura / reducao, 3)
 for querer_excluidos in [False, True]:          # os vermelhos ficam por cima
-    for (x, y), exc in zip(coordenadas, excluir):
+    for i in range(n_recortes):
+        x, y = coordenadas[i]
+        exc = excluir[i]
         if exc == querer_excluidos:
             desenho.rectangle([x / reducao, y / reducao, x / reducao + lado, y / reducao + lado],
                               outline=(220, 0, 0) if exc else (0, 170, 0), width=2 if exc else 1)
@@ -235,7 +242,8 @@ excluidos = np.where(excluir)[0][:48]
 if len(excluidos) > 0:
     linhas = (len(excluidos) + 7) // 8
     grelha = Image.new("RGB", (min(len(excluidos), 8) * 112, linhas * 112), "white")
-    for k, i in enumerate(excluidos):
+    for k in range(len(excluidos)):
+        i = excluidos[k]
         grelha.paste(recortes[i].resize((112, 112)), ((k % 8) * 112, (k // 8) * 112))
     grelha.save(f"{pasta_figuras}/recortes_excluidos.png")
 

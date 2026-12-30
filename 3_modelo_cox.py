@@ -192,11 +192,14 @@ comparacao = pd.DataFrame(linhas, columns=["repeticao", "particao", "modelo", "l
 comparacao.to_csv("resultados/comparacao_modelos.csv", index=False)
 
 print("\nC-index no teste (média e desvio-padrão das 25 partições):")
-print(comparacao.groupby("modelo")["c_index"].agg(["mean", "std"]).round(3))
+print(comparacao.groupby("modelo")["c_index"].agg(["mean", "std", "min", "max"]).round(3))
 
 nomes = list(modelos)
 plt.figure(figsize=(8, 4))
-plt.boxplot([comparacao.loc[comparacao["modelo"] == n, "c_index"] for n in nomes])
+valores = []
+for n in nomes:
+    valores.append(comparacao.loc[comparacao["modelo"] == n, "c_index"])
+plt.boxplot(valores)
 plt.xticks(range(1, len(nomes) + 1), nomes)
 plt.axhline(0.5, color="gray", linestyle="--", label="Acaso")
 plt.ylabel("C-index no teste (cada partição)")
@@ -225,8 +228,8 @@ print("Teste: ", X_teste.shape, "com", e_teste.sum(), "recorrências")
 
 lam_cox, c_treino, c_valid = escolher_lambda("Cox ridge", X_treino, t_treino, e_treino)
 lambdas = modelos["Cox ridge"][2]
-for lam, a, b in zip(lambdas, c_treino, c_valid):
-    print(f"lambda = {lam:<6} C-index treino = {a:.3f}   validação = {b:.3f}")
+for k in range(len(lambdas)):
+    print(f"lambda = {lambdas[k]:<6} C-index treino = {c_treino[k]:.3f}   validação = {c_valid[k]:.3f}")
 print("lambda escolhido:", lam_cox, "(se ficar num extremo da grelha, a grelha deve ser alargada)")
 
 plt.semilogx(lambdas, c_treino, "o-", label="Treino")
@@ -247,6 +250,7 @@ plt.close()
 final = treinar("Cox ridge", lam_cox, X_treino, t_treino, e_treino)
 risco_treino = prever(final, X_treino)
 risco_teste = prever(final, X_teste)
+print("C-index do Cox ridge no treino:", round(c_index(t_treino, e_treino, risco_treino), 3))
 print("C-index do Cox ridge no teste:", round(c_index(t_teste, e_teste, risco_teste), 3),
       f"(só {e_teste.sum()} recorrências no teste: muda muito com o sorteio)")
 

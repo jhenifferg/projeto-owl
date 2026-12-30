@@ -50,12 +50,17 @@ for pasta in sorted(glob.glob("resultados_piloto/*/piloto_v1_1000")):
     media = dados["caracteristicas"][validos].mean(axis=0, dtype=np.float64)
     linhas.append([caso, validos.sum()] + list(media))
 
-colunas = ["case_id", "recortes_validos"] + [f"phikon_{j:03d}" for j in range(768)]
+colunas = ["case_id", "recortes_validos"]
+for j in range(768):
+    colunas.append(f"phikon_{j:03d}")        # phikon_000, phikon_001, ..., phikon_767
 pacientes = pd.DataFrame(linhas, columns=colunas)
 pacientes = rotulos.merge(pacientes, on="case_id")   # só ficam os pacientes já processados
 
 print("Tabela:", pacientes.shape)
 print("Recorrências observadas:", pacientes["event"].sum(), "de", len(pacientes))
+print("Recortes válidos por paciente: mínimo", pacientes["recortes_validos"].min(),
+      "| mediana", pacientes["recortes_validos"].median(), "| máximo", pacientes["recortes_validos"].max())
+print("Recortes excluídos (vidro) no total:", 1000 * len(pacientes) - pacientes["recortes_validos"].sum())
 
 
 # -----------------------------------------------------------------------------

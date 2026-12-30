@@ -4,10 +4,11 @@ __pycache__/
 .DS_Store
 imagens/
 mascaras/
-resultados/
 .env
 
-# Os mapas em visualizacoes/ são versionados; resultados/ continua local.
+# Os mapas em visualizacoes/ e as tabelas e figuras finais em resultados/ são
+# versionados. A tabela dos pacientes (3,7 MB) fica de fora: o script 2 volta a criá-la.
+resultados/pacientes.csv
 config_local.json
 
 # Material arquivado, não versionado.

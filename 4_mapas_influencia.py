@@ -58,9 +58,10 @@ for caso in casos_teste:
 
     # 2a. Regiões: para cada recorte, os 50 recortes mais próximos
     #     (distância euclidiana entre coordenadas, incluindo o próprio)
-    diferencas = coords[:, None, :] - coords[None, :, :]
-    distancias = np.sqrt((diferencas ** 2).sum(axis=2))          # matriz n x n
-    vizinhos = np.argsort(distancias, axis=1)[:, :tamanho_grupo]
+    vizinhos = np.zeros((n, tamanho_grupo), dtype=int)
+    for c in range(n):
+        distancias = np.sqrt(((coords - coords[c]) ** 2).sum(axis=1))   # distância de cada recorte ao recorte c
+        vizinhos[c] = np.argsort(distancias)[:tamanho_grupo]           # os 50 mais próximos
 
     # 2b. Influência de cada região: remover a região e medir
     #     delta = score sem a região - score original
@@ -108,7 +109,7 @@ for caso in casos_teste:
     plt.colorbar(label="Δ score ao remover a região centrada aqui")
     plt.gca().invert_yaxis()                  # nas imagens, o y cresce para baixo
     plt.gca().set_aspect("equal")
-    plt.title(f"{caso}: vermelho = aumenta o risco, azul = diminui")
+    plt.title(f"{caso}\nvermelho = aumenta o risco, azul = diminui")
     plt.savefig(f"resultados/figuras/mapas/4_mapa_{caso}.png", dpi=150)
     plt.close()
 
