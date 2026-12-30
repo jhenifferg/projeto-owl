@@ -3,7 +3,7 @@
 #
 # Transforma uma lâmina (imagem gigante) numa tabela de números:
 #   1. abre a lâmina e a máscara de tecido (OpenSlide);
-#   2. sorteia 1 000 recortes de 224 x 224 píxeis dentro do tecido;
+#   2. sorteia 1 000 recortes dentro do tecido e redu-los a 224 x 224 píxeis;
 #   3. marca os recortes que são quase só vidro (controlo de qualidade);
 #   4. passa cada recorte pelo Phikon (rede neuronal já treinada em histologia)
 #      e fica com 768 números por recorte;
@@ -12,14 +12,6 @@
 #
 # Se o caso já tiver as características (caracteristicas.npz), o Phikon NÃO é
 # repetido: o script só refaz a tabela de qualidade e as figuras.
-#
-# Matéria das aulas: redes neuronais. Não treinamos o Phikon; usamos as suas
-# camadas escondidas como extratora de características (como na aula, as
-# camadas escondidas aprendem representações úteis dos dados).
-#
-# Antes de correr: pôr a lâmina em imagens/<caso>.tif, a máscara em
-# mascaras/<caso>_tissue.tif e escrever o caso no config_local.json.
-# Correr com:  python 1_preparar_recortes.py
 # =============================================================================
 
 import json
@@ -33,8 +25,8 @@ from transformers import AutoImageProcessor, ViTModel
 
 
 # -----------------------------------------------------------------------------
-# Parâmetros comuns: IGUAIS para toda a equipa, para que os vetores de
-# pacientes diferentes possam ser comparados. Não alterar.
+# Parâmetros comuns: Para que os vetores de
+# pacientes diferentes possam ser comparados.
 # -----------------------------------------------------------------------------
 n_recortes = 1000        # recortes por lâmina
 tamanho = 224            # tamanho de entrada do Phikon (píxeis)
@@ -137,12 +129,12 @@ fracao_tecido = np.zeros(n_recortes)
 textura = np.zeros(n_recortes)
 for i, img in enumerate(recortes):
     hsv = np.array(img.convert("HSV"), dtype=float) / 255
-    fundo = (hsv[:, :, 1] < 0.08) & (hsv[:, :, 2] > 0.85)   # claro e sem cor = vidro
+    fundo = (hsv[:, :, 1] < 0.08) & (hsv[:, :, 2] > 0.85)    # saturação baixa e brilho alto = vidro
     fracao_tecido[i] = 1 - fundo.mean()
 
     cinzento = np.pad(np.array(img.convert("L"), dtype=float), 3, mode="reflect")
     janelas = np.lib.stride_tricks.sliding_window_view(cinzento, (7, 7))
-    textura[i] = np.median(janelas.std(axis=(2, 3)))          # textura típica do recorte
+    textura[i] = np.median(janelas.std(axis=(2, 3)))         # textura típica do recorte
 
 excluir = (fracao_tecido < 0.25) & (textura < 3.5)
 print("Recortes excluídos (vidro):", excluir.sum(), "de", n_recortes)
@@ -162,7 +154,7 @@ if not ja_tem_phikon:
     phikon.eval()
 
     vetores = []
-    with torch.no_grad():                       # não estamos a treinar, só a usar a rede
+    with torch.no_grad():                   # não estamos a treinar, só a usar a rede
         for i, img in enumerate(recortes):
             entrada = preparador(images=img, return_tensors="pt").to(dispositivo)
             saida = phikon(**entrada)
