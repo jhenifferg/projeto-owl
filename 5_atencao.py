@@ -2,11 +2,11 @@
 # OWL - Passo 5: atenção em vez da média (Multiple Instance Learning)
 #
 # No passo 2 o vetor do paciente era a MÉDIA dos recortes: todos pesam 1/n.
-# O professor sugeriu explorar atenção (Ilse et al., 2018, "Attention-based
+# Explorar atenção (Ilse et al., 2018, "Attention-based
 # Deep Multiple Instance Learning"): uma pequena rede neuronal dá um PESO a_i a
 # cada recorte e o vetor do paciente passa a ser uma média PONDERADA:
 #
-#     s_i = w^T tanh(V x_i)            pontuação de cada recorte (camada escondida tanh)
+#     s_i = w^T tanh(V x_i)             pontuação de cada recorte (camada escondida tanh)
 #     a_i = exp(s_i) / soma_j exp(s_j)  softmax: os pesos são positivos e somam 1
 #     h   = soma_i a_i x_i              vetor do paciente
 #     risco = theta^T h                 igual ao Cox do passo 3
@@ -14,7 +14,7 @@
 # Se todos os a_i forem iguais (1/n), isto é EXATAMENTE o modelo do passo 3.
 # A diferença é que a rede aprende quais recortes importam.
 #
-# Matéria das aulas: redes neuronais (camada escondida, tanh, softmax,
+# Redes neuronais (camada escondida, tanh, softmax,
 # descida do gradiente com backpropagation), regularização (weight decay =
 # penalização ridge nos pesos), conjunto de validação e paragem antecipada
 # (early stopping) contra o sobreajuste.

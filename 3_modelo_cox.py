@@ -11,13 +11,13 @@
 #      usado nas curvas de sobrevivência, na comparação com a regressão
 #      logística e pelos scripts 4 e 5.
 #
-# Matéria das aulas usada aqui:
+# O script mostra:
 #   - padronização só com o treino (HW1)
 #   - ridge e lasso, escolha de lambda (aula de regressão linear)
 #   - validação cruzada e sobreajuste
 #   - máxima verosimilhança (é assim que o Cox é ajustado)
 #   - regressão logística, accuracy, matriz de confusão
-#   - a PCA não está nos slides: é explicada no passo 3
+#   - a PCA: é explicada no passo 3
 #
 # Correr com:  python 3_modelo_cox.py      (cerca de 10 minutos)
 # =============================================================================
@@ -39,8 +39,8 @@ warnings.filterwarnings("ignore")   # avisos de convergência da biblioteca
 
 # -----------------------------------------------------------------------------
 # Passo 1: carregar os dados criados no passo 2
-# Temos 768 características e poucas recorrências. Como na aula de regressão
-# linear com mais parâmetros do que dados, X^T X deixa de ser invertível e o
+# Temos 768 características e poucas recorrências. 
+# Com mais parâmetros do que dados, X^T X deixa de ser invertível e o
 # modelo "decora" o treino. Por isso precisamos de regularização.
 # -----------------------------------------------------------------------------
 pacientes = pd.read_csv("resultados/pacientes.csv")
@@ -90,7 +90,7 @@ print("C-index do exemplo:", c_index(np.array([2, 5, 3, 8]), np.array([1, 1, 0, 
 #   - o score de risco é theta^T x: uma combinação linear das características,
 #     tal como na regressão linear.
 # Os pesos theta são escolhidos por máxima verosimilhança, com uma
-# penalização (como na aula de regressão linear):
+# penalização:
 #
 #   Cox ridge        lambda * ||theta||^2: encolhe todos os pesos, mas nenhum
 #                    fica exatamente a zero.
@@ -125,7 +125,7 @@ def treinar(nome, lam, X_tr, t_tr, e_tr):
     Z = (X_tr - media) / desvio              # padronização (HW1), só com o treino
     pca = None
     if usa_pca:
-        pca = PCA(n_components=10).fit(Z)      # a PCA também só vê o treino
+        pca = PCA(n_components=10).fit(Z)    # a PCA também só vê o treino
         Z = pca.transform(Z)
     try:
         cox = CoxnetSurvivalAnalysis(l1_ratio=l1_ratio, alphas=[lam], max_iter=100000)
@@ -170,7 +170,7 @@ def escolher_lambda(nome, X_tr, t_tr, e_tr, semente=42):
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# Passo 5: validação cruzada repetida (o mesmo protocolo do checkpoint)
+# Passo 5: validação cruzada repetida
 #   - 5 partições: cada paciente fica no teste exatamente uma vez;
 #   - em cada partição, lambda é escolhido SÓ com o treino (passo 4);
 #   - repetimos tudo 5 vezes com sorteios diferentes e fazemos a média.
@@ -263,7 +263,6 @@ np.savez("resultados/modelo_cox.npz", media=final["media"], desvio=final["desvio
 
 # -----------------------------------------------------------------------------
 # Passo 8: comparação com a regressão logística a 5 anos
-# A regressão logística das aulas precisa de uma resposta sim/não:
 #   y = 1  recorrência até aos 5 anos
 #   y = 0  seguido mais de 5 anos sem recorrência
 #   sem rótulo: censurado antes dos 5 anos -> fica de fora (não sabemos o

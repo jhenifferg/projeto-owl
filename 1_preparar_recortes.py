@@ -12,6 +12,7 @@
 #
 # Se o caso já tiver as características (caracteristicas.npz), o Phikon NÃO é
 # repetido: o script só refaz a tabela de qualidade e as figuras.
+# Correr com: python 1_preparar_recortes.py
 # =============================================================================
 
 import json
