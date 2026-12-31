@@ -75,8 +75,11 @@ ax[0].hist(pacientes["recortes_validos"], bins=20)
 ax[0].set_xlabel("Recortes válidos por paciente")
 ax[0].set_ylabel("Número de pacientes")
 
-ax[1].hist(pacientes.loc[pacientes["event"] == 1, "follow_up_years"], bins=15, alpha=0.7, label="Recorrência (event = 1)")
-ax[1].hist(pacientes.loc[pacientes["event"] == 0, "follow_up_years"], bins=15, alpha=0.7, label="Censurado (event = 0)")
+com = pacientes.loc[pacientes["event"] == 1, "follow_up_years"]
+sem = pacientes.loc[pacientes["event"] == 0, "follow_up_years"]
+ax[1].hist([com, sem], bins=np.arange(0, 30, 2),
+           label=[f"Recorrência ({len(com)})", f"Censurado ({len(sem)})"])
+ax[1].set_ylabel("Número de pacientes")
 ax[1].set_xlabel("Anos de seguimento")
 ax[1].legend()
 plt.tight_layout()
