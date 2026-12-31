@@ -194,19 +194,6 @@ comparacao.to_csv("resultados/comparacao_modelos.csv", index=False)
 print("\nC-index no teste (média e desvio-padrão das 25 partições):")
 print(comparacao.groupby("modelo")["c_index"].agg(["mean", "std", "min", "max"]).round(3))
 
-nomes = list(modelos)
-plt.figure(figsize=(8, 4))
-valores = []
-for n in nomes:
-    valores.append(comparacao.loc[comparacao["modelo"] == n, "c_index"])
-plt.boxplot(valores)
-plt.xticks(range(1, len(nomes) + 1), nomes)
-plt.axhline(0.5, color="gray", linestyle="--", label="Acaso")
-plt.ylabel("C-index no teste (cada partição)")
-plt.legend()
-plt.tight_layout()
-plt.savefig("resultados/figuras/3_comparacao_modelos.png", dpi=150)
-plt.close()
 
 
 # =============================================================================
