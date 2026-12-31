@@ -14,7 +14,7 @@
 # Se todos os a_i forem iguais (1/n), voltamos a ter um Cox sobre a média.
 # A diferença é que a rede aprende quais recortes importam.
 #
-# # Conceitos usados: redes neuronais (camada escondida, tanh, softmax,
+# Conceitos usados: redes neuronais (camada escondida, tanh, softmax,
 # descida do gradiente com backpropagation), regularização (weight decay =
 # penalização ridge nos pesos), conjunto de validação e paragem antecipada
 # (early stopping) contra o sobreajuste.
