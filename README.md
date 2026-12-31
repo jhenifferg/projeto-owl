@@ -1,18 +1,42 @@
-# Projeto OWL: previsão da recorrência bioquímica do cancro da próstata
+# OWL: previsão da recorrência bioquímica do cancro da próstata a partir de lâminas inteiras
 
-Catarina Marantes · Cláudia Reis · Jheniffer Guimarães. DACO, Mestrado em Bioengenharia (FEUP), 2026/27.
+**Autoras:** Catarina Marantes (up202602687), Cláudia Reis (up202609579) e Jheniffer Guimarães (up202511696)
 
-Cada lâmina é dividida em 1 000 recortes de tecido, e o Phikon (rede neuronal pré-treinada, mantida fixa) dá 768 números por recorte. O paciente é representado pela média dos recortes (modelo de base, Cox com ridge) ou por uma média ponderada aprendida com atenção (Ilse et al., 2018). Medimos o C-index em pacientes de teste e vemos que regiões da lâmina mais mexem no score.
+**Unidade curricular:** Diagnóstico Assistido por Computador (DACO), Mestrado em Bioengenharia, FEUP, 2026/27
 
-## Os scripts (correr por ordem, na raiz do projeto)
+## Objetivo
 
-| Script | O que faz |
-|---|---|
-| `1_preparar_recortes.py` | Para **uma** lâmina: verifica a lâmina e a máscara, sorteia 1 000 recortes no tecido, marca os de vidro, extrai 768 características por recorte com o Phikon e grava uma figura de verificação. |
-| `2_dados_por_paciente.py` | Média dos recortes válidos (uma linha por paciente) e junta o tempo e o evento. |
-| `3_modelo_cox.py` | Primeiro compara 3 modelos (Cox ridge, Cox elastic net, PCA 10 + Cox) com validação cruzada repetida (5 partições × 5 repetições, λ escolhido só com o treino): é o resultado principal. Depois treina o modelo final (Cox ridge) numa divisão treino/teste, compara-o com a regressão logística a 5 anos e desenha as curvas de Kaplan-Meier por grupo de risco. |
-| `4_mapas_influencia.py` | Nos pacientes de teste: remove regiões de 50 recortes, mede a mudança do score (em valor absoluto, como no script 5), grava um mapa de influência por paciente e compara as regiões mais influentes com regiões aleatórias. |
-| `5_atencao.py` | Em vez da média, uma pequena rede de **atenção** dá um peso a cada recorte (média ponderada) e treina o Cox por descida do gradiente (PyTorch). Usa a mesma divisão treino/teste do passo 3 e faz o mesmo teste de remoção com as regiões de mais atenção. |
+Este projeto prevê o risco de recorrência bioquímica após prostatectomia radical a partir de lâminas histológicas digitalizadas e avalia se as explicações espaciais dos modelos são fiéis ao seu comportamento. A questão central é a seguinte: remover as regiões que o modelo considera mais influentes altera a previsão mais do que remover regiões aleatórias do mesmo tamanho?
+
+## Dados
+
+Usou-se o conjunto público de treino do desafio [LEOPARD](https://leopard.grand-challenge.org/), com 508 pacientes e uma lâmina por paciente. Foram processados 255 pacientes, dos quais 65 tiveram recorrência observada. Os restantes 190 são censurados, ou seja, não tiveram recorrência até ao fim do seguimento.
+
+As lâminas e as máscaras de tecido não estão incluídas, devido ao seu tamanho. As características já extraídas das 255 lâminas estão incluídas, pelo que os resultados podem ser reproduzidos sem descarregar qualquer imagem.
+
+## Método
+
+De cada lâmina sorteiam-se 1 000 recortes de tecido. Cada recorte é descrito por 768 características extraídas com o Phikon, uma rede neuronal pré-treinada em histologia e usada sem ajuste dos pesos. Os recortes compostos quase só por vidro são excluídos.
+
+As características dos recortes são depois agregadas num único vetor por paciente, de duas formas. Na primeira, calcula-se a média dos recortes e ajustam-se modelos de Cox regularizados. Na segunda, uma pequena rede de atenção (Ilse et al., 2018) aprende o peso de cada recorte e o modelo de Cox é treinado sobre a média ponderada.
+
+O desempenho é medido com o C-index, em pacientes não usados no treino. A fidelidade das explicações é avaliada nos pacientes de teste, removendo até 5 regiões de 50 recortes vizinhos e comparando a alteração do score com a de 100 remoções aleatórias.
+
+## Instalação
+
+É necessário Python 3. Na pasta principal do projeto, em macOS ou Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Em Windows, a segunda linha é substituída por `.venv\Scripts\activate`.
+
+## Reproduzir os resultados
+
+Os scripts devem ser corridos na pasta principal do projeto e por esta ordem:
 
 ```bash
 python 2_dados_por_paciente.py
@@ -21,41 +45,70 @@ python 4_mapas_influencia.py
 python 5_atencao.py
 ```
 
-As tabelas ficam em `resultados/`, as figuras em `resultados/figuras/` e os mapas de influência de cada paciente de teste em `resultados/figuras/mapas/`.
+O script 3 é o mais demorado, com cerca de 10 minutos. As tabelas são gravadas em `resultados/` e as figuras em `resultados/figuras/`. Os restantes valores são apresentados no terminal.
 
-## Instalar
+O script 1 não é necessário para reproduzir os resultados, porque só serve para processar uma lâmina a partir da imagem original.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
-```
+## Descrição dos scripts
 
-## Como cada lâmina foi processada
+### 1. Preparação dos recortes (`1_preparar_recortes.py`)
 
-O passo 1 é feito lâmina a lâmina. Para reproduzir uma lâmina:
+Processa uma lâmina de cada vez. Sorteia os recortes dentro do tecido, assinala os que são quase só vidro, extrai as características com o Phikon e grava as figuras de verificação.
 
-1. Descarregar a lâmina e a máscara de tecido do conjunto LEOPARD para estas pastas (são ficheiros grandes e não estão no repositório; os rótulos já estão em `dados/training_labels.csv`):
-   ```text
-   imagens/case_radboud_XXXX.tif
-   mascaras/case_radboud_XXXX_tissue.tif
-   ```
-2. Indicar o caso no ficheiro `config_local.json`:
+### 2. Dados por paciente (`2_dados_por_paciente.py`)
+
+Calcula a média dos recortes válidos de cada paciente e junta-lhe o tempo de seguimento e o indicador de recorrência. Cria a tabela `resultados/pacientes.csv`, usada pelos scripts 3 e 5.
+
+### 3. Modelos de Cox (`3_modelo_cox.py`)
+
+Compara três modelos (Cox ridge, Cox elastic net e PCA com 10 componentes seguida de Cox) por validação cruzada repetida, com 5 partições e 5 repetições. A regularização é escolhida apenas com os dados de treino.
+
+Em seguida, treina o Cox ridge numa divisão única, com 80% dos pacientes para treino e 20% para teste. Compara-o com uma regressão logística a 5 anos e desenha as curvas de Kaplan-Meier por grupo de risco.
+
+### 4. Mapas de influência (`4_mapas_influencia.py`)
+
+Mede a alteração do score do Cox ridge quando se remove cada região da lâmina. Grava um mapa de influência por paciente de teste, em `resultados/figuras/mapas/`, e compara a remoção das regiões que mais aumentam o risco previsto com remoções aleatórias.
+
+### 5. Modelo de atenção (`5_atencao.py`)
+
+Treina o modelo de atenção em PyTorch, com a mesma divisão entre treino e teste do script 3, e aplica o mesmo teste de remoção às regiões com mais atenção.
+
+## Resultados principais
+
+Na validação cruzada repetida, o C-index médio foi de 0,654 no Cox elastic net, 0,635 no Cox ridge e 0,615 na PCA seguida de Cox. As diferenças entre modelos são pequenas face à variação entre partições.
+
+Na divisão única, o C-index no teste foi de 0,612 no Cox ridge e de 0,712 no modelo de atenção. Como o teste tem 51 pacientes e apenas 13 recorrências, esta diferença não é conclusiva.
+
+Quanto à fidelidade das explicações, a remoção das regiões mais influentes do Cox ridge alterou o score mais do que o percentil 95 das remoções aleatórias em todos os 51 pacientes de teste. Com as regiões de maior atenção, isso aconteceu em 30 dos 51.
+
+## Processar uma lâmina de raiz
+
+Este passo é opcional e exige as imagens originais.
+
+1. Descarregar do conjunto LEOPARD a lâmina e a respetiva máscara de tecido e guardá-las como `imagens/case_radboud_XXXX.tif` e `mascaras/case_radboud_XXXX_tissue.tif`.
+
+2. Criar na pasta principal o ficheiro `config_local.json`, com a identificação do caso:
+
    ```json
    { "caso": "case_radboud_XXXX", "execucao": "piloto_v1_1000" }
    ```
-3. Correr `python 1_preparar_recortes.py`. O script grava em `resultados_piloto/<caso>/piloto_v1_1000/` os ficheiros `caracteristicas.npz`, `coordenadas.csv` e `qualidade_recortes.csv`, e em `visualizacoes/<caso>/piloto_v1_1000/` as figuras `mapa_filtragem.png` (verde = recorte mantido, vermelho = vidro) e `recortes_excluidos.png`. O mapa serve para confirmar visualmente que os recortes estão no tecido. Se o caso já tiver `caracteristicas.npz`, o Phikon não é corrido outra vez e só se refazem as tabelas e as figuras.
 
-Todas as lâminas foram processadas com os mesmos parâmetros, para que os pacientes sejam comparáveis: 1 000 recortes por lâmina, de 224 × 224 píxeis a 0,5 µm por píxel, com pelo menos 80 % de tecido, sorteio com semente fixa (42) e a mesma versão do Phikon. Estes valores estão definidos no início do script 1.
+3. Correr `python 1_preparar_recortes.py`.
 
-## Pastas
+Se o caso já tiver características gravadas, o script não volta a correr o Phikon e refaz apenas as tabelas e as figuras de verificação.
 
-- `resultados_piloto/<caso>/piloto_v1_1000/`: características, coordenadas e controlo de qualidade de cada lâmina.
-- `dados/training_labels.csv`: tempo de seguimento e evento de cada paciente.
-- `resultados/`: as tabelas e figuras que os scripts 2 a 5 gravam (a tabela `pacientes.csv` fica fora do GitHub e volta a ser criada pelo script 2).
-- `visualizacoes/<caso>/piloto_v1_1000/`: figuras de verificação de cada lâmina (32 lâminas antigas só têm `distribuicao_recortes.png`).
+Todas as lâminas foram processadas com os mesmos parâmetros, definidos no início do script: 1 000 recortes de 224 × 224 píxeis, a 0,5 µm por píxel, com pelo menos 80% de tecido, sorteio com semente fixa (42) e a mesma versão do Phikon.
 
-## Estado (dezembro de 2026)
+## Organização das pastas
 
-- 255 lâminas processadas (conjunto final), com 65 recorrências observadas. A proposta previa pelo menos metade das 508.
-- O teste da divisão final tem só 13 recorrências, por isso o C-index ainda varia muito.
+**`dados/`** contém o ficheiro `training_labels.csv`, com o tempo de seguimento e o indicador de recorrência de cada paciente.
+
+**`resultados_piloto/`** contém, para cada lâmina, as características, as coordenadas e o controlo de qualidade dos recortes. É a entrada dos scripts 2, 4 e 5.
+
+**`visualizacoes/`** contém as figuras de verificação de cada lâmina. Na maioria dos casos, o ficheiro `mapa_filtragem.png` mostra a verde os recortes mantidos e a vermelho os excluídos. As 32 lâminas processadas no início do projeto têm apenas a figura `distribuicao_recortes.png`.
+
+**`resultados/`** contém as tabelas, o modelo final e as figuras produzidas pelos scripts 2 a 5.
+
+## Referência
+
+M. Ilse, J. Tomczak e M. Welling, "Attention-based Deep Multiple Instance Learning", Proceedings of the 35th International Conference on Machine Learning, PMLR 80, 2018.

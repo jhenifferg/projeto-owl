@@ -3,10 +3,10 @@ pandas
 matplotlib
 scikit-learn
 scikit-survival
-jupyter
-# só para o notebook 1 (ler lâminas e usar o Phikon)
+# script 5 (modelo de atenção) e script 1
+torch
+# só para o script 1 (ler lâminas e usar o Phikon)
 pillow
 openslide-python
 openslide-bin
-torch
 transformers

@@ -11,14 +11,6 @@
 #      usado nas curvas de sobrevivência, na comparação com a regressão
 #      logística e pelos scripts 4 e 5.
 #
-# O script mostra:
-#   - padronização só com o treino (HW1)
-#   - ridge e lasso, escolha de lambda (aula de regressão linear)
-#   - validação cruzada e sobreajuste
-#   - máxima verosimilhança (é assim que o Cox é ajustado)
-#   - regressão logística, accuracy, recorrências detetadas
-#   - a PCA: é explicada no passo 3
-#
 # Correr com:  python 3_modelo_cox.py      (cerca de 10 minutos)
 # =============================================================================
 
@@ -122,7 +114,7 @@ def treinar(nome, lam, X_tr, t_tr, e_tr):
     l1_ratio, usa_pca, _ = modelos[nome]
     media = X_tr.mean(axis=0)
     desvio = X_tr.std(axis=0)
-    Z = (X_tr - media) / desvio              # padronização (HW1), só com o treino
+    Z = (X_tr - media) / desvio              # padronização, só com o treino
     pca = None
     if usa_pca:
         pca = PCA(n_components=10).fit(Z)    # a PCA também só vê o treino
@@ -204,8 +196,8 @@ print(comparacao.groupby("modelo")["c_index"].agg(["mean", "std", "min", "max"])
 # 20 % dos pacientes ficam para teste, com a mesma proporção de recorrências
 # (stratify). O teste só é usado UMA vez. Os scripts 4 e 5 usam esta mesma
 # divisão.
-# O gráfico mostra o SOBREAJUSTE: com lambda pequeno o modelo acerta quase
-# tudo no treino e falha na validação.
+# O gráfico mostra o SOBREAJUSTE: com lambda pequeno o C-index sobe muito no
+# treino, mas não melhora na validação.
 # -----------------------------------------------------------------------------
 X_treino, X_teste, t_treino, t_teste, e_treino, e_teste, casos_treino, casos_teste = train_test_split(
     X, tempo, evento, casos, test_size=0.2, stratify=evento, random_state=42)

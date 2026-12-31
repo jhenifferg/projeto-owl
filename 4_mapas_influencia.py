@@ -77,7 +77,7 @@ for caso in casos_teste:
     #     Medimos a MUDANÇA do score em valor absoluto, |score depois - score
     #     original|, tal como no script 5 (assim os dois são comparáveis):
     #       influentes: pela ordem das regiões que mais puxam o risco para
-    #       cima (delta mais negativo), como antes;
+    #       cima (delta mais negativo);
     #       aleatórias: regiões ao acaso, repetido 100 vezes.
     mudancas = []
     for k in range(1 + n_aleatorias):
