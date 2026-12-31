@@ -5,7 +5,7 @@
 # precisa de UMA linha por paciente. A solução mais simples: a MÉDIA dos
 # vetores dos recortes válidos (os que não são vidro).
 #
-#     x_paciente = (1/n) * soma de x_i      (cada x_i tem 768 valores)
+#     x_paciente = (1/n) * soma de x_i     (cada x_i tem 768 valores)
 #
 # Depois juntamos o desfecho de cada paciente:
 #   event           = 1 recorrência observada, 0 sem recorrência até ao fim do seguimento
