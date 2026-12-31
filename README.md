@@ -10,7 +10,7 @@ Este projeto prevê o risco de recorrência bioquímica após prostatectomia rad
 
 ## Dados
 
-Usou-se o conjunto público de treino do desafio [LEOPARD](https://leopard.grand-challenge.org/), com 508 pacientes e uma lâmina por paciente. Foram processados 255 pacientes, dos quais 65 tiveram recorrência observada. Os restantes 190 são censurados, ou seja, não tiveram recorrência até ao fim do seguimento.
+As lâminas e as máscaras de tecido não estão incluídas, devido ao seu tamanho. As características já extraídas das 255 lâminas (pasta `resultados_piloto/`) e as figuras de verificação (pasta `visualizacoes/`) estão disponíveis no repositório https://github.com/jhenifferg/projeto-owl, mas não no ficheiro zip entregue, também devido ao tamanho. Para reproduzir os resultados com os scripts 2 a 5, é necessário descarregar a pasta `resultados_piloto/`, sem precisar de qualquer imagem.
 
 As lâminas e as máscaras de tecido não estão incluídas, devido ao seu tamanho. As características já extraídas das 255 lâminas estão incluídas, pelo que os resultados podem ser reproduzidos sem descarregar qualquer imagem.
 
