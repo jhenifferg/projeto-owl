@@ -113,20 +113,6 @@ for caso in casos_teste:
     plt.savefig(f"resultados/figuras/mapas/4_mapa_{caso}.png", dpi=150)
     plt.close()
 
-    # 2e. Curva de remoção só para o primeiro paciente de teste, como exemplo
-    if caso == casos_teste[0]:
-        recortes_removidos = tamanho_grupo * np.arange(1, n_regioes + 1)
-        p05, p95 = np.percentile(aleatorias, [5, 95], axis=0)
-        plt.fill_between(recortes_removidos, p05, p95, color="gray", alpha=0.3, label="Aleatórias (percentil 5 a 95)")
-        plt.plot(recortes_removidos, aleatorias.mean(axis=0), "k--", label="Aleatórias (média)")
-        plt.plot(recortes_removidos, influentes, "ro-", label="Mais influentes")
-        plt.xlabel("Recortes removidos")
-        plt.ylabel("Mudança do score (valor absoluto)")
-        plt.title(caso)
-        plt.legend()
-        plt.savefig(f"resultados/figuras/4_remocao_{caso}.png", dpi=150)
-        plt.close()
-
     print(caso, "feito")
 
 

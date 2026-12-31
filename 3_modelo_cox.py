@@ -16,7 +16,7 @@
 #   - ridge e lasso, escolha de lambda (aula de regressão linear)
 #   - validação cruzada e sobreajuste
 #   - máxima verosimilhança (é assim que o Cox é ajustado)
-#   - regressão logística, accuracy, matriz de confusão
+#   - regressão logística, accuracy, recorrências detetadas
 #   - a PCA: é explicada no passo 3
 #
 # Correr com:  python 3_modelo_cox.py      (cerca de 10 minutos)
@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split, StratifiedKFold
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, ConfusionMatrixDisplay
+from sklearn.metrics import accuracy_score
 from sksurv.linear_model import CoxnetSurvivalAnalysis
 from sksurv.nonparametric import kaplan_meier_estimator
 from sksurv.util import Surv
@@ -195,7 +195,6 @@ print("\nC-index no teste (média e desvio-padrão das 25 partições):")
 print(comparacao.groupby("modelo")["c_index"].agg(["mean", "std", "min", "max"]).round(3))
 
 
-
 # =============================================================================
 # PARTE B: modelo final (Cox ridge) numa divisão treino / teste
 # =============================================================================
@@ -271,16 +270,14 @@ logistica.fit(Z_treino[com_rotulo_treino], y5_treino[com_rotulo_treino])
 prob_teste = logistica.predict_proba(Z_teste)[:, 1]
 print("C-index da logística no teste:", round(c_index(t_teste, e_teste, prob_teste), 3))
 
-# Como classificador: accuracy e matriz de confusão nos pacientes com rótulo.
+# Como classificador: accuracy e recorrências detetadas, nos pacientes com rótulo.
 # Há muito mais "não" do que "sim", por isso dizer sempre "não" já dá
 # accuracy alta: a accuracy sozinha engana.
 previsto = logistica.predict(Z_teste[com_rotulo_teste])
 print("Accuracy da logística:         ", round(accuracy_score(y5_teste[com_rotulo_teste], previsto), 3))
 print("Accuracy de dizer sempre 'não':", round(np.mean(y5_teste[com_rotulo_teste] == 0), 3))
-ConfusionMatrixDisplay.from_predictions(y5_teste[com_rotulo_teste], previsto,
-                                        display_labels=["Sem recorrência", "Recorrência ≤ 5 anos"])
-plt.savefig("resultados/figuras/3_matriz_confusao.png", dpi=150)
-plt.close()
+detetadas = ((previsto == 1) & (y5_teste[com_rotulo_teste] == 1)).sum()
+print("Recorrências detetadas pela logística:", detetadas, "de", y5_teste[com_rotulo_teste].sum())
 
 
 # -----------------------------------------------------------------------------

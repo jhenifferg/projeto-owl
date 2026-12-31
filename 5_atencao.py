@@ -148,7 +148,7 @@ def riscos_de(idx):
 # -----------------------------------------------------------------------------
 otimizador = torch.optim.Adam(parametros, lr=taxa, weight_decay=weight_decay)
 
-hist_custo, hist_treino, hist_valid = [], [], []
+hist_treino = []
 melhor_c, melhor_epoca, melhores_pesos = -1, 0, None
 for epoca in range(n_epocas):
     riscos = []
@@ -163,9 +163,7 @@ for epoca in range(n_epocas):
 
     c_treino = c_index(tempo[idx_treino], evento[idx_treino], riscos.detach().numpy())
     c_valid = c_index(tempo[idx_valid], evento[idx_valid], riscos_de(idx_valid))
-    hist_custo.append(custo.item())
     hist_treino.append(c_treino)
-    hist_valid.append(c_valid)
 
     if c_valid > melhor_c:
         melhor_c, melhor_epoca = c_valid, epoca
@@ -181,20 +179,6 @@ with torch.no_grad():
         parametros[k].copy_(melhores_pesos[k])
 print("Melhor época na validação:", melhor_epoca, "| C-index validação:", round(melhor_c, 3),
       "| C-index treino:", round(hist_treino[melhor_epoca], 3))
-
-fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-ax[0].plot(hist_custo)
-ax[0].set_xlabel("Época")
-ax[0].set_ylabel("Custo do Cox (treino)")
-ax[1].plot(hist_treino, label="Treino")
-ax[1].plot(hist_valid, label="Validação")
-ax[1].axvline(melhor_epoca, color="gray", linestyle="--", label="Melhor época")
-ax[1].set_xlabel("Época")
-ax[1].set_ylabel("C-index")
-ax[1].legend()
-plt.tight_layout()
-plt.savefig("resultados/figuras/5_treino_atencao.png", dpi=150)
-plt.close()
 
 
 # -----------------------------------------------------------------------------
